@@ -15,6 +15,10 @@ module Simpler
       def match?(method, path)
         @method == method && path == @path
       end
+
+      def action_defined?
+        @controller.method_defined?(@action)
+      end
     end
   end
 end

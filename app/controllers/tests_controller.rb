@@ -8,7 +8,7 @@ class TestsController < Simpler::Controller
 
   def show
     # headers['Content-Type'] = 'text/html'
-    @test = Test.find(params[:id])
+    @test = Test[params[:id]]
     render plain: 'TEXT'
   end
 end

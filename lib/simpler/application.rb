@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
+require 'rack'
 require 'yaml'
 require 'singleton'
 require 'sequel'
 require_relative 'router'
 require_relative 'controller'
-require 'byebug'
 require_relative 'render/render'
 
 module Simpler
@@ -31,18 +31,15 @@ module Simpler
 
     def call(env)
       route = @router.route_for(env)
-      controller = route.controller.new(env)
-      action = route.action
+      return page_not_found unless route&.action_defined?
 
-      make_response(controller, action)
-    rescue NameError
-      page_not_found
+      make_response(route.controller.new(env), route.action)
     end
 
     private
 
     def page_not_found
-      [404, { 'Content-Type' => 'text/plain' }, ["Page not found! \n"]]
+      [404, { 'content-type' => 'text/plain' }, ["Page not found! \n"]]
     end
 
     def require_app

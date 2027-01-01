@@ -10,7 +10,8 @@ class AppLogger
   end
 
   def call(env)
-    @logger.info([LogFormat.new(env, @app).formatter].join(' '))
-    @app.call(env)
+    response = @app.call(env)
+    @logger.info(LogFormat.new(env, response).formatter)
+    response
   end
 end

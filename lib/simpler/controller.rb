@@ -34,9 +34,7 @@ module Simpler
     end
 
     def write_response
-      body = render_body
-
-      @response.write(body)
+      @response.write(render_body) unless @rendered
     end
 
     def render_body
@@ -58,6 +56,7 @@ module Simpler
     def custom_render(format)
       @response['Content-Type'] = format.header
       @response.write(format.body)
+      @rendered = true
     end
 
     def render(template)
